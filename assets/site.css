@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #0a0c13; }
 body {
   margin: 0;
   background: radial-gradient(1200px 600px at 75% -10%, rgba(94, 203, 255, 0.10), transparent 60%),
@@ -138,3 +138,26 @@ footer { color: var(--text-faint); font-size: 14px; padding: 8px 0 48px; display
   .outside video { width: 100%; max-width: 220px; }
 }
 @media print { .outside video { display: none; } }
+
+.notfound { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.notfound h1 { font-size: clamp(64px, 14vw, 120px); line-height: 1; margin: 0 0 12px; letter-spacing: -0.03em; color: var(--accent); }
+.notfound p { color: var(--text-dim); font-size: 19px; margin: 0 0 24px; }
+.notfound .small { font-size: 15px; color: var(--text-faint); overflow-wrap: anywhere; }
+
+@media print {
+  @page { margin: 14mm; }
+  html { background: #fff; }
+  body, body * { color: #111 !important; text-shadow: none !important; box-shadow: none !important; }
+  .skip, .status, .textlink, .hero .actions, #outside, footer { display: none !important; }
+  .hero { padding: 0 0 12pt; grid-template-columns: 1fr 110px; }
+  .hero .role { color: #0b6e9c !important; }
+  section { page-break-inside: auto; padding-bottom: 14pt; }
+  .timeline li, .card, .facts li, .contact { break-inside: avoid; }
+  .facts { margin-bottom: 18pt; }
+  section h2 { color: #8a5a1f !important; }
+  .tag { background: none; padding: 0; color: #0b6e9c !important; }
+  .contact .button { background: none; padding: 0; border-radius: 0; font-weight: 600; }
+  .contact .button[href^="https://t.me"]::after { content: " — t.me/vanya_chem"; font-weight: 400; }
+  .timeline li::before { box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+}
