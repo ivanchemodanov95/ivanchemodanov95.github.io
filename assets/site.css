@@ -148,7 +148,7 @@ footer { color: var(--text-faint); font-size: 14px; padding: 8px 0 48px; display
   @page { margin: 14mm; }
   html { background: #fff; }
   body, body * { color: #111 !important; text-shadow: none !important; box-shadow: none !important; }
-  .skip, .status, .textlink, .hero .actions, #outside, footer { display: none !important; }
+  .skip, .status, .textlink, .hero .actions, #outside, #twin, footer { display: none !important; }
   .hero { padding: 0 0 12pt; grid-template-columns: 1fr 110px; }
   .hero .role { color: #0b6e9c !important; }
   section { page-break-inside: auto; padding-bottom: 14pt; }
