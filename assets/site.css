@@ -106,3 +106,14 @@ footer { color: var(--text-faint); font-size: 14px; padding: 8px 0 48px; display
   .hero img { box-shadow: none; width: 110px; height: 110px; }
   section { padding-bottom: 18pt; page-break-inside: avoid; }
 }
+
+.outside { display: grid; grid-template-columns: 1fr 270px; gap: 32px; align-items: center; }
+.outside p { color: var(--text-dim); margin: 0 0 14px; max-width: 46ch; }
+.outside p strong { color: var(--text); font-weight: 600; }
+.outside video { width: 270px; aspect-ratio: 9 / 16; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); object-fit: cover; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); }
+@media (max-width: 720px) {
+  .outside { grid-template-columns: 1fr; }
+  .outside video { width: 100%; max-width: 300px; }
+}
+@media print { .outside video { display: none; } }
