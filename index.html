@@ -23,7 +23,7 @@
 <meta content="#060b16" name="theme-color"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/assets/site.css?v=7" rel="stylesheet"/>
+<link href="/assets/site.css?v=8" rel="stylesheet"/>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -164,8 +164,13 @@
 </main>
 <footer>
 <span>© 2026 Иван Чемоданов</span>
-<a href="#main">Наверх ↑</a></footer>
+<a href="#main">Наверх ↑</a><button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-notice">Настройки cookies</button></footer>
+<details class="analytics-privacy" id="analytics-privacy"><summary>Конфиденциальность и аналитика</summary><p>При согласии Яндекс Метрика получает статистику визитов, источников и устройств с использованием cookies. Измеряются клики по кейсам, резюме и контактам; сайт не передаёт данные форм и не записывает сеансы. Выбор можно изменить через «Настройки cookies». См. <a href="https://yandex.ru/legal/confidential/" rel="noopener" target="_blank">политику конфиденциальности Яндекса.</a></p></details>
 </div>
 <script defer="" src="/assets/stars.js"></script>
-<script defer="" src="/assets/site.js?v=3"></script></body>
+<script defer="" src="/assets/site.js?v=3"></script><aside id="analytics-notice" class="analytics-notice" aria-labelledby="analytics-heading" hidden>
+<div><strong id="analytics-heading">Конфиденциальность и аналитика</strong><p>Сайт использует Яндекс Метрику для статистики посещений. Аналитика необязательна. Запись сеансов выключена. <a href="#analytics-privacy" id="analytics-more">Конфиденциальность и аналитика</a>.</p></div>
+<div class="analytics-buttons"><button type="button" id="analytics-accept">Принять аналитику</button><button type="button" id="analytics-decline">Отказаться</button></div>
+</aside>
+<script defer src="/assets/analytics.js?v=1"></script></body>
 </html>

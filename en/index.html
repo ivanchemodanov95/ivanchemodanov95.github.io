@@ -23,7 +23,7 @@
 <meta content="#060b16" name="theme-color"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/assets/site.css?v=7" rel="stylesheet"/>
+<link href="/assets/site.css?v=8" rel="stylesheet"/>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -178,8 +178,13 @@
 </main>
 <footer>
 <span>© 2026 Ivan Chemodanov</span>
-<a href="#main">Back to top ↑</a></footer>
+<a href="#main">Back to top ↑</a><button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-notice">Cookie settings</button></footer>
+<details class="analytics-privacy" id="analytics-privacy"><summary>Privacy and analytics</summary><p>If you accept, Yandex Metrica collects visit, traffic-source and device statistics using cookies. We measure clicks on cases, résumé and contacts; the site does not send form data or record sessions. You can change your choice using Cookie settings. See <a href="https://yandex.ru/legal/confidential/" rel="noopener" target="_blank">Yandex privacy policy.</a></p></details>
 </div>
 <script defer="" src="/assets/stars.js"></script>
-<script defer="" src="/assets/site.js?v=3"></script></body>
+<script defer="" src="/assets/site.js?v=3"></script><aside id="analytics-notice" class="analytics-notice" aria-labelledby="analytics-heading" hidden>
+<div><strong id="analytics-heading">Privacy and analytics</strong><p>This site uses Yandex Metrica for website statistics. Analytics is optional. No session recordings. <a href="#analytics-privacy" id="analytics-more">Privacy and analytics</a>.</p></div>
+<div class="analytics-buttons"><button type="button" id="analytics-accept">Accept analytics</button><button type="button" id="analytics-decline">Decline</button></div>
+</aside>
+<script defer src="/assets/analytics.js?v=1"></script></body>
 </html>
