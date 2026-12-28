@@ -37,3 +37,23 @@
   })
   window.addEventListener('afterprint', () => closed.forEach(el => { el.open = false }))
 })()
+
+;
+// Progressive enhancement: the film remains a direct MP4 link without JavaScript.
+(() => {
+  const link=document.querySelector('.film-link[data-film]');
+  if(!link)return;
+  link.addEventListener('click', event=>{
+    if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    let video=document.getElementById('fashion-player');
+    if(!video){
+      video=document.createElement('video');video.id='fashion-player';video.className='film-player';
+      video.tabIndex=0;video.controls=true;video.muted=true;video.playsInline=true;video.preload='none';
+      video.width=270;video.height=480;video.setAttribute('aria-label',link.getAttribute('aria-label'));
+      video.src=link.href;link.after(video);link.setAttribute('aria-controls',video.id);
+    }
+    video.hidden=false;video.focus({preventScroll:true});const started=video.play();if(started)started.catch(()=>{});
+    video.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+})();
