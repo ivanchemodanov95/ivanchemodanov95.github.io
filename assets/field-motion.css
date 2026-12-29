@@ -1,0 +1,15 @@
+/* Isolated enhancement. Preserve the instrument's original layout and static SVG. */
+.field-stage{position:relative;min-width:0}
+.field-stage .field-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.field-stage .field-motion[hidden],.field-motion-toggle[hidden]{display:none}
+.field-stage.field-live .sculpture{visibility:hidden}
+.instrument-controls{display:flex;align-items:center;gap:12px}
+.field-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;margin:-14px -8px -14px 0;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#c6cec3;font:inherit;text-transform:uppercase;letter-spacing:.035em}
+.field-motion-toggle:hover,.field-motion-toggle:focus-visible{color:var(--lime);background:#202722}
+.field-motion-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.field-motion-toggle svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.field-motion-toggle .field-play,.field-motion-toggle[data-state=paused] .field-pause{display:none}
+.field-motion-toggle[data-state=paused] .field-play{display:block}
+@media(max-width:680px){.instrument-controls{gap:7px}.field-motion-toggle{margin:-14px -7px -14px 0;padding:0 6px}.field-toggle-text{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.field-stage.field-live .sculpture{visibility:visible}.field-stage .field-motion,.field-motion-toggle{display:none!important}}
+
