@@ -18,11 +18,11 @@
   const basis = Array.from({length:M}, (_, j) => [cos(j*TAU/M), sin(j*TAU/M)]);
   const slices = Array.from({length:N}, (_, i) => {
     const t = i*TAU/N, lum = .5+.5*cos(t-4.7);
-    let high = blend([112,227,213], [77,151,164], (.5+.5*sin(t+1))**1.65);
-    high = blend(high, [224,241,237], ((.5+.5*cos(2*t-.8))**2)*.64);
+    let high = blend([56,173,190], [33,132,151], (.5+.5*sin(t+1))**1.65);
+    high = blend(high, [121,199,211], ((.5+.5*cos(2*t-.8))**2)*.46);
     return { t, ct:cos(t), st:sin(t), depth:0, index:i,
-      fill:colour(blend([10,25,29],high,.05+.28*Math.sqrt(lum))),
-      stroke:colour(blend([45,66,72],high,.24+.74*(.5+.5*cos(t+.7))**.6)) };
+      fill:colour(blend([10,29,35],[2,100,113],.12+.88*Math.sqrt(lum))),
+      stroke:colour(blend([24,79,89],high,.24+.74*(.5+.5*cos(t+.7))**.6)) };
   });
   const sorted = slices.slice();
   const coords = new Float32Array(N*M*2);
@@ -78,7 +78,7 @@
     ctx.fillStyle='rgba(168,197,200,.22)';ctx.fill(grid);
     ctx.save();ctx.translate(320,245);ctx.scale(296,217);
     const shade=ctx.createRadialGradient(0,0,0,0,0,1);
-    shade.addColorStop(0,'rgba(84,143,149,.17)');shade.addColorStop(1,'rgba(7,20,22,0)');
+    shade.addColorStop(0,'rgba(2,100,113,.3)');shade.addColorStop(1,'rgba(7,20,22,0)');
     ctx.fillStyle=shade;ctx.beginPath();ctx.arc(0,0,1,0,TAU);ctx.fill();ctx.restore();
     ctx.translate(41,39);ctx.scale(.86,.86);
     ctx.lineWidth=1.35;ctx.lineJoin='round';

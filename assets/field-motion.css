@@ -5,7 +5,7 @@
 .field-stage.field-live .sculpture{visibility:hidden}
 .instrument-controls{display:flex;align-items:center;gap:12px}
 .field-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;margin:-14px -8px -14px 0;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#c4d4d3;font:inherit;text-transform:uppercase;letter-spacing:.035em}
-.field-motion-toggle:hover,.field-motion-toggle:focus-visible{color:var(--lime);background:#1b3a3e}
+.field-motion-toggle:hover,.field-motion-toggle:focus-visible{color:var(--lime);background:#083e48}
 .field-motion-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
 .field-motion-toggle svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
 .field-motion-toggle .field-play,.field-motion-toggle[data-state=paused] .field-pause{display:none}

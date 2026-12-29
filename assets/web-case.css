@@ -1,5 +1,5 @@
 /* Verified client work, using the same design tokens as the rest of the portfolio. */
-.web-project{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,3.4vw,51px);align-items:center;padding:clamp(24px,3.4vw,48px);border:1px solid var(--hair);border-radius:12px;background:linear-gradient(125deg,#14282b,#101d20 58%);overflow:hidden}
+.web-project{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,3.4vw,51px);align-items:center;padding:clamp(24px,3.4vw,48px);border:1px solid var(--hair);border-radius:12px;background:linear-gradient(125deg,#12323b,#101d20 58%);overflow:hidden}
 .web-copy,.web-visual{min-width:0}
 .web-tag{display:flex;align-items:center;gap:13px;margin-bottom:21px;color:var(--quiet);font:10px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 .web-tag .glyph-box{width:48px;height:48px}
@@ -30,7 +30,7 @@
 
 /* Outcome / target vocabulary: measured results lead, projections are visually distinct. */
 .evidence-label{display:flex;align-items:center;gap:7px;color:var(--quiet);font:10px/1.35 var(--mono);font-weight:500;letter-spacing:.025em;text-transform:uppercase;margin-bottom:4px}
-.evidence-label i,.mentor-eyebrow i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px #8de1d655}
+.evidence-label i,.mentor-eyebrow i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px #59b9c855}
 .grid>.case>.evidence-label{margin-top:18px;margin-bottom:0}.grid>.case>.evidence-label+.metric{margin-top:4px}
 .value-detail{border-top:1px solid var(--hair);margin-top:12px;padding-top:11px;display:grid;gap:11px}
 .value-line{display:grid;gap:3px;color:var(--quiet);font-size:12px;line-height:1.55;margin:0}
@@ -44,7 +44,7 @@
 .leadership-target{grid-column:1/-1;margin-top:0;padding-top:12px}
 .hero-mentor{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:var(--lime);text-decoration:none;font-size:13px;margin-top:6px;font-weight:620}
 .hero-mentor:hover{text-decoration:underline;text-underline-offset:4px}
-.mentoring{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(22px,4vw,60px);align-items:center;padding:clamp(24px,4vw,60px);border:1px solid #3a6267;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 3% 0%,#143b40,transparent 65%),#101f23}
+.mentoring{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(22px,4vw,60px);align-items:center;padding:clamp(24px,4vw,60px);border:1px solid #3a6267;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 3% 0%,#12404a,transparent 65%),#101f23}
 .mentor-copy,.mentor-proof{min-width:0}
 .mentor-eyebrow{display:flex;align-items:center;gap:10px;color:var(--quiet);font:11px/1.4 var(--mono);letter-spacing:.05em;margin-bottom:19px}
 .mentor-copy h2{font-size:clamp(35px,4.2vw,63px);line-height:1.06;max-width:17ch;letter-spacing:-.057em}
@@ -55,7 +55,7 @@
 .mentor-copy li::before{content:"↗";color:var(--lime);font:13px var(--mono);flex:none}
 .mentor-proof{border:1px solid #3f6166;border-radius:10px;background:#0d1b1e;padding:clamp(17px,2.4vw,30px)}
 .mentor-source{display:flex;align-items:center;gap:12px;color:var(--quiet);font:11px/1.4 var(--mono);max-width:100%}
-.mentor-mark{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #3d696b;border-radius:10px;background:#163135;color:var(--lime)}
+.mentor-mark{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #328e9b;border-radius:10px;background:var(--brand);color:var(--ink)}
 .mentor-mark svg{width:30px;height:30px}
 .mentor-result{display:flex;align-items:center;gap:12px;margin-top:21px;color:var(--lime)}
 .mentor-result strong{font-size:clamp(43px,5vw,64px);letter-spacing:-.065em;line-height:1;font-weight:620;color:var(--ink)}
