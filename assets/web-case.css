@@ -99,3 +99,14 @@
 @media(max-width:820px){.private-request-note{grid-template-columns:1fr;gap:16px}.private-free{border-left:0;border-top:1px solid var(--hair);padding:12px 0 0}}
 @media(max-width:680px){.private-offers{grid-template-columns:1fr;gap:12px}.private-consult-head .heading-pair{margin-bottom:20px}.private-consult-head .mentor-eyebrow{margin-bottom:12px}.private-offer{padding:22px}.private-offer-top{margin-bottom:15px}.private-lead,.private-result p{font-size:14px}.private-price{margin:17px 0 15px;padding:14px 0}.private-offer>a.button{align-self:stretch;gap:12px}.private-request-note{padding:19px}.private-free a{font-size:13px}}
 @media print{.private-offers,.private-request-note{display:block}.private-offer,.private-request-note{background:white!important;color:#111!important;border:1px solid #aaa;break-inside:avoid}.private-free{border:0;padding:0}.private-price strong,.private-price span,.private-result b,.private-result p,.private-lead,.private-scope,.private-request-note p,.private-free a{color:#111!important}}
+/* Separate free introductory contact; the paid services and Habr remain distinct. */
+.private-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(19px,2.75vw,32px);border:1px solid var(--brand-border);border-radius:11px;background:linear-gradient(120deg,#12333c,#101f22 80%);margin:0 0 16px}
+.private-intro-copy{min-width:0}
+.private-intro-tag{font:10px/1.4 var(--mono);color:var(--lav);letter-spacing:.045em;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.private-intro-tag i{width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none}
+.private-intro h3{font-size:clamp(20px,2.2vw,32px);line-height:1.16}
+.private-intro p{font-size:14px;line-height:1.5;margin-top:7px;max-width:60ch}
+.private-intro .button.ghost{border-color:var(--brand-border);color:var(--ink);white-space:normal;max-width:100%;flex:none;text-align:left;justify-content:space-between;gap:13px}
+.private-intro .button.ghost:hover{background:var(--brand);border-color:var(--lime)}
+@media(max-width:680px){.private-intro{flex-direction:column;align-items:stretch;gap:14px;padding:19px}.private-intro h3{font-size:23px}.private-intro p{font-size:13px}.private-intro .button.ghost{width:100%;min-height:44px}}
+@media print{.private-intro{display:block;background:white!important;border:1px solid #aaa;break-inside:avoid}.private-intro h3,.private-intro p,.private-intro-tag{color:#111!important}.private-intro a{display:none!important}}
