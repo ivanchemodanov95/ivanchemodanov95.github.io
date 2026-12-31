@@ -53,3 +53,21 @@ h1,h2{letter-spacing:-.051em;word-spacing:.035em}.hero h1{letter-spacing:-.059em
 @media(min-width:681px){.id-portrait img{width:45px;height:45px}}
 
 .missing{padding-block:25px;min-height:95vh;display:flex;flex-direction:column}.missing .brand{align-self:flex-start}.missing main{margin:auto 0;padding:55px 0}.missing h1{font-size:clamp(50px,8vw,112px);margin:17px 0 23px}.missing h1 em{color:var(--lime)}.missing footer{border-top:1px solid var(--hair)}
+
+
+/* Analytics: a compact, non-modal consent panel remains visible on deep links. Both choices are equally styled. */
+@media screen{
+.analytics-notice{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),680px);max-height:calc(100dvh - 24px);overflow:auto;margin:0;box-shadow:0 8px 28px #0008;border-color:var(--brand-border);align-items:center;gap:12px}
+.analytics-notice[hidden]{display:none}
+.analytics-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none}
+.analytics-buttons button{min-height:44px;min-width:0;white-space:normal;padding:7px 11px;background:transparent;border:1px solid var(--quiet);font-weight:600}
+.analytics-buttons button:hover{background:var(--lift);border-color:var(--lime)}
+.analytics-choice-open{padding-bottom:130px}
+.analytics-status{color:var(--quiet);font-size:12px}
+}
+@media screen and (max-width:680px){
+.analytics-notice{left:12px;right:12px;transform:none;width:auto;padding:10px 12px;align-items:stretch;gap:6px}
+.analytics-buttons{width:100%;flex-wrap:wrap}
+.analytics-buttons button{min-height:44px;font-size:12px}
+.analytics-choice-open{padding-bottom:160px}
+}

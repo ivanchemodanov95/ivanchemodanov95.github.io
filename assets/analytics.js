@@ -6,7 +6,73 @@
   if (!notice) return;
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = value => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
+  // Collection is off until consent AND the provider confirms initialization.
   let enabled = false;
+  let pendingScript = null;
+  let retryTimer = null;
+  let attempts = 0;
+  let initIssued = false;
+  let readinessTimer = null;
+  let networkTimer = null;
+  const maxAttempts = 2;
+  const status = document.getElementById('analytics-status');
+  const setState = state => {
+    if (status) {
+      status.dataset.state = state;
+      status.textContent = status.getAttribute('data-' + state) || '';
+    }
+  };
+  const aggregateKey = 'portfolioAggregateAnalyticsOptOutV1';
+  const aggregateStatus = document.getElementById('aggregate-analytics-status');
+  const aggregateButton = document.getElementById('aggregate-analytics-optout');
+  let aggregateScript = null;
+  let aggregateLoaded = false;
+  let aggregateOff = true;
+  // No cookies, local identifiers, fingerprints or query-string logs in Cloudflare Web Analytics.
+  // Respect historical declines and browser privacy signals before loading the public beacon.
+  const browserOptOut = () => {
+    const nav = window.navigator || {};
+    return nav.globalPrivacyControl === true || ['1', 'yes'].includes(nav.doNotTrack) ||
+      ['1', 'yes'].includes(window.doNotTrack) || ['1', 'yes'].includes(nav.msDoNotTrack);
+  };
+  const aggregateState = state => {
+    aggregateStatus.dataset.state = state;
+    aggregateStatus.textContent = aggregateStatus.getAttribute('data-' + state) || '';
+  };
+  function startAggregate() {
+    try {
+      if (browserOptOut() || read() === 'no' || localStorage.getItem(aggregateKey) === 'yes') {
+        aggregateState('off'); return;
+      }
+    } catch { aggregateState('off'); return; }
+    aggregateOff = false;
+    aggregateButton.hidden = false;
+    aggregateState('loading');
+    const script = document.createElement('script');
+    aggregateScript = script;
+    script.type = 'module';
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', JSON.stringify({token:'e92ffdec865c47a7a4c8960e5ba14509'}));
+    script.referrerPolicy = 'strict-origin-when-cross-origin';
+    script.onload = () => { if (!aggregateOff) { aggregateLoaded = true; aggregateState('ready'); } };
+    script.onerror = () => { if (!aggregateOff) aggregateState('unavailable'); };
+    document.head.appendChild(script);
+  }
+  function stopAggregate() {
+    aggregateOff = true;
+    aggregateState('off');
+    aggregateButton.hidden = true;
+    let stored = false;
+    try { localStorage.setItem(aggregateKey, 'yes'); stored = true; } catch {}
+    if (aggregateScript && !aggregateLoaded) {
+      aggregateScript.onload = null;
+      aggregateScript.onerror = null;
+      aggregateScript.remove();
+    }
+    return aggregateLoaded && stored;
+  }
+  aggregateButton.addEventListener('click', () => { if (stopAggregate()) location.reload(); });
+  startAggregate();
   let allowed = read() === 'yes';
   let casesCounted = false;
   let offersCounted = false;
@@ -21,23 +87,83 @@
     }
     return url.href;
   };
+  // Carry only sanitized campaign labels between same-site language routes.
+  const carryCampaign = () => {
+    const campaign = new URL(trackingURL()).searchParams;
+    for (const link of document.querySelectorAll('a.lang[href]')) {
+      const target = new URL(link.getAttribute('href'), location.origin);
+      if (target.origin !== location.origin || !['/', '/en/'].includes(target.pathname)) continue;
+      target.search = campaign.toString();
+      link.setAttribute('href', target.pathname + target.search + target.hash);
+    }
+  };
+  carryCampaign();
   const referrer = () => {
     try { return document.referrer ? new URL(document.referrer).origin : ''; }
     catch { return ''; }
   };
   function init() {
-    if (enabled || !allowed) return;
-    enabled = true;
+    if (enabled || !allowed || pendingScript || retryTimer || initIssued || attempts >= maxAttempts) return;
+    attempts += 1;
+    setState('loading');
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
     window.ym.l = Date.now();
     const script = document.createElement('script');
+    pendingScript = script;
     script.async = true;
     script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + ID;
+    script.onerror = () => {
+      if (pendingScript !== script) return;
+      pendingScript = null;
+      window.clearTimeout(networkTimer); networkTimer = null;
+      script.remove();
+      setState('unavailable');
+      // Retry only a confirmed script error; never race another pending load.
+      if (allowed && attempts < maxAttempts) {
+        retryTimer = window.setTimeout(() => { retryTimer = null; init(); }, 1500);
+      }
+    };
+    script.onload = () => {
+      if (pendingScript !== script) return;
+      pendingScript = null;
+      window.clearTimeout(networkTimer); networkTimer = null;
+      if (!allowed || initIssued) return;
+      initIssued = true; // A loaded tag is initialized at most once per page.
+      setState('loading');
+      readinessTimer = window.setTimeout(() => {
+        if (allowed && !enabled) setState('unconfirmed');
+      }, 8000);
+      try {
+        window.ym(ID, 'init', {
+          ssr: true, webvisor: false, clickmap: false, trackLinks: false,
+          accurateTrackBounce: true, sendTitle: false, triggerEvent: true,
+          disableYtm: true, ecommerce: false, trackHash: false,
+          url: trackingURL(), referrer: referrer()
+        });
+      } catch {
+        window.clearTimeout(readinessTimer);
+        readinessTimer = null;
+        setState('unavailable');
+      }
+    };
+    networkTimer = window.setTimeout(() => {
+      if (allowed && pendingScript === script) setState('unconfirmed');
+    }, 8000);
     document.head.appendChild(script);
-    window.ym(ID, 'init', {
-      ssr: true, webvisor: false, clickmap: false, trackLinks: false,
-      accurateTrackBounce: true, sendTitle: false, url: trackingURL(), referrer: referrer()
-    });
+  }
+  // Official Metrica readiness signal; no assumption of delivery or visit acceptance.
+  document.addEventListener('yacounter' + ID + 'inited', () => {
+    if (!allowed || !initIssued || enabled) return;
+    window.clearTimeout(readinessTimer);
+    readinessTimer = null;
+    enabled = true;
+    setState('ready');
+    recordVisibleCases();
+    recordVisibleOffers();
+  });
+  function showNotice(show) {
+    notice.hidden = !show;
+    document.body.classList.toggle('analytics-choice-open', show);
   }
   const placements = new Set(['hero', 'offers', 'case', 'contact']);
   const offerSelector = '#offers, .ai-cta, #private-consultations, #mentoring, #consulting';
@@ -72,26 +198,34 @@
       goal('cases_view'); casesCounted = true;
     }
   }
-  if (allowed) { init(); recordVisibleCases(); recordVisibleOffers(); }
-  else if (read() !== 'no') notice.hidden = false;
+  if (allowed) init();
+  else { setState('off'); if (read() !== 'no') showNotice(true); }
   document.getElementById('analytics-accept').addEventListener('click', () => {
-    save('yes'); allowed = true; init(); notice.hidden = true; recordVisibleCases(); recordVisibleOffers();
+    if (!allowed && !initIssued) attempts = 0;
+    save('yes'); allowed = true; showNotice(false); init();
   });
   document.getElementById('analytics-decline').addEventListener('click', () => {
-    const wasEnabled = enabled; allowed = false; const stored = save('no'); notice.hidden = true;
-    if (wasEnabled) {
+    const wasInitialized = initIssued;
+    const reloadAggregate = stopAggregate();
+    allowed = false; enabled = false;
+    const stored = save('no'); showNotice(false); setState('off');
+    window.clearTimeout(retryTimer); retryTimer = null;
+    window.clearTimeout(readinessTimer); readinessTimer = null;
+    window.clearTimeout(networkTimer); networkTimer = null;
+    if (pendingScript) { pendingScript.onload = null; pendingScript.onerror = null; pendingScript.remove(); pendingScript = null; }
+    if (wasInitialized) {
       // Stop collection immediately and reload without analytics. Remove only this site's Metrica keys.
       try { for (const k of Object.keys(localStorage)) if (k.startsWith('_ym')) localStorage.removeItem(k); } catch {}
       for (const item of document.cookie.split(';')) {
         const name = item.split('=')[0].trim();
         if (name.startsWith('_ym')) document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
       }
-      if (stored) location.reload();
+      if (stored || reloadAggregate) location.reload();
       else { try { window.ym(ID, 'destruct'); } catch {} }
-    }
+    } else if (reloadAggregate) location.reload();
   });
   document.getElementById('analytics-settings').addEventListener('click', () => {
-    notice.hidden = false;
+    showNotice(true);
     document.getElementById('analytics-accept').focus();
   });
   document.getElementById('analytics-more').addEventListener('click', () => {
@@ -135,7 +269,8 @@
     if (cases) {
       const observer = new IntersectionObserver(entries => {
         if (enabled && allowed && entries.some(entry => entry.isIntersecting)) {
-          if (!casesCounted) { goal('cases_view'); casesCounted = true; } observer.disconnect();
+          if (!casesCounted && goal('cases_view')) casesCounted = true;
+          if (casesCounted) observer.disconnect();
         }
       }, {threshold: 0.05});
       observer.observe(cases);
